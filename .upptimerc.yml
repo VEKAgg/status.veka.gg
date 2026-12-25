@@ -3,7 +3,7 @@
 # The checks run on GitHub's servers, so the page keeps working (and shows the outage) when VEKA is down.
 owner: VEKAgg
 repo: status.veka.gg
-# Every 5 minutes, the shortest GitHub Actions allows.
+# Asks for every 5 minutes, but GitHub delays or skips scheduled runs, so real checks can be hours apart.
 workflowSchedule:
   uptime: "*/5 * * * *"
   responseTime: "0 23 * * *"
@@ -17,11 +17,12 @@ sites:
   url: https://veka.gg/
   slug: veka-website
 # ---- Discord bot ----
-# Down when the API is unreachable or the bot's heartbeat is over 3 minutes old.
-- name: VEKA Discord Bot
-  url: https://api.veka.gg/v1/health
-  slug: discord-bot
-  __dangerous__body_down_if_text_missing: '"online":true'
+# Off until https://api.veka.gg/v1/health opens from the internet (route is in the bot's dev branch). Until then it
+# answers 404 here, which looks like an outage. Down means: API unreachable or bot heartbeat over 3 minutes old.
+# - name: VEKA Discord Bot
+#   url: https://api.veka.gg/v1/health
+#   slug: discord-bot
+#   __dangerous__body_down_if_text_missing: '"online":true'
 - name: FH6 India Hub
   url: https://fh6.veka.gg/
 - name: Interstellar Goodfellas (IGFV)
@@ -32,13 +33,12 @@ sites:
   url: https://tv.veka.gg/
 - name: VorteK Academy
   url: https://va.veka.gg/
+# Personal portfolio, not a VEKA service: uncomment to show it.
+# - name: Shafaat portfolio
+#   url: https://s.veka.gg/
 # ---- member services ----
 # Health URLs, not the login pages: they answer quickly and only fail when the app itself is broken.
 - name: VEKA Cloud (Nextcloud)
-  # Personal portfolio, not a VEKA service: uncomment to show it.
-  # - name: Shafaat portfolio
-  #   url: https://s.veka.gg/
-
   url: https://cloud.veka.gg/status.php
   slug: cloud
 - name: VEKA Photos (Immich)
@@ -53,10 +53,12 @@ status-website:
   logoUrl: https://raw.githubusercontent.com/VEKAgg/status.veka.gg/master/assets/veka-logo.svg
   favicon: https://raw.githubusercontent.com/VEKAgg/status.veka.gg/master/assets/veka-logo.svg
   introTitle: "**VEKA** service status"
-  introMessage: Live status of VEKA's websites and services, checked every 5 minutes from outside our network.
+  introMessage: Live status of VEKA's websites and services, checked from outside our network.
   navbar:
   - title: Status
     href: /
+  - title: Server
+    href: https://stats.veka.gg
   - title: VEKA
     href: https://veka.gg
   # Look of veka.gg: dark greys, orange accent (#ff5722), Orbitron headings, Inter text.
